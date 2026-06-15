@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stop Food Waste Before It's Too Late</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --soil:    #1a1208;
+    --rust:    #c84b2f;
+    --amber:   #e8a020;
+    --sage:    #4a7c59;
+    --cream:   #f5f0e8;
+    --offwhite:#faf8f4;
+    --muted:   #8a7e70;
+    --text:    #1a1208;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--offwhite);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--soil);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--amber);
+    font-size: 1.1rem;
+    letter-spacing: .02em;
+  }
+  nav ul { list-style: none; display: flex; gap: 1.8rem; }
+  nav a { color: var(--cream); text-decoration: none; font-size: .85rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; opacity: .8; transition: opacity .2s; }
+  nav a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--soil);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(200,75,47,.18) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    color: var(--amber);
+    font-size: .78rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--cream);
+    max-width: 14ch;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--rust);
+  }
+  .hero-sub {
+    color: rgba(245,240,232,.65);
+    font-size: 1.1rem;
+    max-width: 48ch;
+    margin: 2rem auto 0;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .stat-card {
+    background: rgba(245,240,232,.07);
+    border: 1px solid rgba(245,240,232,.12);
+    border-radius: 4px;
+    padding: 1.4rem 2rem;
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--amber);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label { color: rgba(245,240,232,.7); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; margin-top: .4rem; }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: rgba(245,240,232,.35); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(245,240,232,.35), transparent);
+  }
+
+  /* SHARED SECTION STYLES */
+  section { padding: 6rem 1.5rem; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  .section-eyebrow {
+    display: inline-block;
+    color: var(--rust);
+    font-size: .75rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--rust);
+    padding-left: .75rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  p { color: #3a3028; line-height: 1.75; margin-bottom: 1rem; }
+
+  /* ISSUE SECTION */
+  #issue { background: var(--cream); }
+  .issue-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+  .issue-visual {
+    background: var(--soil);
+    border-radius: 6px;
+    padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .issue-visual-label {
+    color: var(--amber);
+    font-size: .75rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .bar-row { display: flex; align-items: center; gap: 1rem; }
+  .bar-name { color: var(--cream); font-size: .82rem; min-width: 120px; }
+  .bar-track { flex: 1; height: 8px; background: rgba(245,240,232,.1); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-pct { color: var(--muted); font-size: .78rem; min-width: 2.5rem; text-align: right; }
+
+  /* SCIENCE SECTION */
+  #science { background: var(--offwhite); }
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .evidence-card {
+    background: var(--cream);
+    border: 1px solid rgba(26,18,8,.08);
+    border-radius: 6px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .evidence-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--rust);
+  }
+  .evidence-source {
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: .75rem;
+  }
+  .evidence-stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--rust);
+    line-height: 1;
+    margin-bottom: .5rem;
+  }
+  .evidence-card p { color: #5a4e42; font-size: .9rem; margin-bottom: 0; }
+
+  /* STAKEHOLDERS */
+  #stakeholders { background: var(--cream); }
+  .stakeholder-table {
+    width: 100%; border-collapse: collapse; margin-top: 2.5rem;
+    font-size: .9rem;
+  }
+  .stakeholder-table th {
+    background: var(--soil);
+    color: var(--amber);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .9rem 1.2rem;
+    text-align: left;
+    font-weight: 600;
+  }
+  .stakeholder-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid rgba(26,18,8,.08);
+    color: #3a3028;
+    vertical-align: top;
+  }
+  .stakeholder-table tr:last-child td { border-bottom: none; }
+  .stakeholder-table tr:nth-child(even) td { background: rgba(26,18,8,.025); }
+  .badge {
+    display: inline-block;
+    padding: .2rem .7rem;
+    border-radius: 20px;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .badge-support { background: rgba(74,124,89,.15); color: var(--sage); }
+  .badge-high { background: rgba(200,75,47,.15); color: var(--rust); }
+  .badge-medium { background: rgba(232,160,32,.15); color: #b87a10; }
+  .badge-low { background: rgba(138,126,112,.12); color: var(--muted); }
+
+  /* STRATEGY */
+  #strategy { background: var(--offwhite); }
+  .strategy-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .step-card {
+    border: 1px solid rgba(26,18,8,.1);
+    border-radius: 6px;
+    padding: 2rem;
+    background: var(--cream);
+  }
+  .step-icon {
+    width: 44px; height: 44px;
+    background: var(--soil);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: .6rem;
+    color: var(--soil);
+  }
+  .step-card p { font-size: .88rem; color: #5a4e42; margin: 0; }
+
+  /* COMMUNICATION */
+  #communication { background: var(--soil); }
+  #communication .section-eyebrow { border-color: var(--amber); color: var(--amber); }
+  #communication h2 { color: var(--cream); }
+  #communication p { color: rgba(245,240,232,.7); }
+  .comm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2.5rem;
+  }
+  .comm-tone-list { display: flex; flex-direction: column; gap: .75rem; margin-top: 1rem; }
+  .tone-chip {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(245,240,232,.06);
+    border: 1px solid rgba(245,240,232,.1);
+    border-radius: 4px;
+    padding: .9rem 1.2rem;
+  }
+  .tone-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .tone-chip span { color: var(--cream); font-size: .88rem; }
+  .slogan-box {
+    margin-top: 2rem;
+    background: rgba(200,75,47,.12);
+    border: 1px solid rgba(200,75,47,.3);
+    border-left: 4px solid var(--rust);
+    padding: 1.5rem 1.8rem;
+    border-radius: 4px;
+  }
+  .slogan-label { color: var(--rust); font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 600; margin-bottom: .5rem; }
+  .slogan-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+  .hashtag { color: var(--amber); }
+  .audience-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; margin-top: 1rem; }
+  .audience-list li {
+    color: rgba(245,240,232,.8);
+    font-size: .9rem;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .audience-list li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--amber);
+  }
+
+  /* SYSTEMS THINKING */
+  #systems { background: var(--cream); }
+  .systems-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .systems-card {
+    background: var(--offwhite);
+    border: 1px solid rgba(26,18,8,.08);
+    border-radius: 6px;
+    padding: 1.8rem;
+  }
+  .systems-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--soil);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .systems-card ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; padding-left: 0; }
+  .systems-card li {
+    font-size: .88rem;
+    color: #5a4e42;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .systems-card li::before { content: '·'; position: absolute; left: 0; color: var(--rust); font-size: 1.4rem; line-height: .9; }
+
+  /* ETHICS */
+  #ethics { background: var(--offwhite); }
+  .ethics-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .ethics-card {
+    background: var(--cream);
+    border: 1px solid rgba(26,18,8,.08);
+    border-radius: 6px;
+    padding: 1.8rem;
+  }
+  .ethics-card h3 { font-size: 1rem; font-weight: 600; color: var(--soil); margin-bottom: .6rem; }
+  .ethics-card p { font-size: .88rem; color: #5a4e42; margin: 0; }
+
+  /* FEASIBILITY */
+  #feasibility { background: var(--cream); }
+  .feasibility-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
+  .feasibility-measure { display: flex; flex-direction: column; gap: 1rem; }
+  .measure-item { display: flex; align-items: center; gap: 1rem; }
+  .measure-label { font-size: .85rem; color: var(--soil); min-width: 160px; }
+  .measure-track { flex: 1; height: 6px; background: rgba(26,18,8,.1); border-radius: 3px; }
+  .measure-fill { height: 100%; border-radius: 3px; background: var(--sage); }
+  .feasibility-obstacles h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 1rem; }
+  .feasibility-obstacles ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .feasibility-obstacles li { font-size: .88rem; color: #5a4e42; padding-left: 1.4rem; position: relative; }
+  .feasibility-obstacles li::before { content: '⚠'; position: absolute; left: 0; font-size: .8rem; }
+
+  /* REFLECTION */
+  #reflection { background: var(--soil); }
+  #reflection .section-eyebrow { border-color: var(--amber); color: var(--amber); }
+  #reflection h2 { color: var(--cream); }
+  .reflection-quote {
+    background: rgba(245,240,232,.05);
+    border-left: 3px solid var(--amber);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .reflection-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    line-height: 1.6;
+    margin: 0;
+    font-style: italic;
+  }
+  .reflection-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .reflection-block { background: rgba(245,240,232,.05); border: 1px solid rgba(245,240,232,.08); border-radius: 6px; padding: 1.5rem; }
+  .reflection-block h3 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: .6rem; }
+  .reflection-block p { color: rgba(245,240,232,.7); font-size: .88rem; margin: 0; }
+
+  /* REFERENCES */
+  #references { background: var(--offwhite); }
+  .ref-list { list-style: none; display: flex; flex-direction: column; gap: .8rem; margin-top: 2rem; }
+  .ref-list li { font-size: .88rem; color: #5a4e42; padding-left: 1.5rem; position: relative; }
+  .ref-list li::before { content: '['; position: absolute; left: 0; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--soil);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: rgba(245,240,232,.35);
+    font-size: .8rem;
+    border-top: 1px solid rgba(245,240,232,.06);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .issue-grid, .comm-grid, .systems-grid, .feasibility-row, .reflection-blocks { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Stop Food Waste</div>
+  <ul>
+    <li><a href="#issue">The Problem</a></li>
+    <li><a href="#science">Evidence</a></li>
+    <li><a href="#stakeholders">Stakeholders</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#ethics">Ethics</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Environmental Action Campaign</p>
+  <h1>Stop Food Waste<br>Before It's <em>Too Late</em></h1>
+  <p class="hero-sub">Every day, massive amounts of perfectly edible food get thrown away , not because it's bad, but because of how it looks or because of inefficient systems. The planet is paying for it.</p>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="stat-num">1/3</span>
+      <div class="stat-label">U.S. food never eaten</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">58%</span>
+      <div class="stat-label">Landfill methane from food</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">80×</span>
+      <div class="stat-label">Methane's short-term CO₂ potency</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ISSUE UNDERSTANDING -->
+<section id="issue">
+  <div class="container">
+    <span class="section-eyebrow">The Problem</span>
+    <h2>What Is Food Waste and Why Does It Matter?</h2>
+    <div class="issue-grid fade-in">
+      <div>
+        <p>Food waste is a problem because every day there are large amounts of edible food that are just thrown away instead of being used and eaten. Sometimes it gets tossed because of how it looks , a slightly misshapen apple, a bruised pepper , or because of ineffective methods for actually using the food before it goes bad.</p>
+        <p>This wastes more than just food. All the water, energy, land, and labor that went into making that food? Also wasted. And when all that food ends up in a landfill, it decomposes and releases methane , a greenhouse gas that is way more powerful than CO₂ in the short term and directly contributes to climate change.</p>
+        <p>This isn't just an environmental issue. It's also a societal one. While food rots in landfills, people in low-income communities and areas with limited food access go hungry. Farmers, businesses, consumers, and people already dealing with the effects of pollution and climate change are all affected by this.</p>
+        <p>Food waste is a global issue , but it's also a local one. And that's what makes it something we can actually do something about.</p>
+      </div>
+      <div class="issue-visual">
+        <div class="issue-visual-label">Resources wasted when food is thrown out</div>
+        <div class="bar-row">
+          <span class="bar-name">Water</span>
+          <div class="bar-track"><div class="bar-fill" style="width:90%;background:#3a7ebf;"></div></div>
+          <span class="bar-pct">90%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Land use</span>
+          <div class="bar-track"><div class="bar-fill" style="width:78%;background:#4a7c59;"></div></div>
+          <span class="bar-pct">78%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Energy</span>
+          <div class="bar-track"><div class="bar-fill" style="width:65%;background:#e8a020;"></div></div>
+          <span class="bar-pct">65%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-name">Labor</span>
+          <div class="bar-track"><div class="bar-fill" style="width:55%;background:#c84b2f;"></div></div>
+          <span class="bar-pct">55%</span>
+        </div>
+        <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(245,240,232,.1);">
+          <div class="issue-visual-label" style="margin-bottom:.4rem;">Who is most affected?</div>
+          <p style="color:rgba(245,240,232,.6);font-size:.82rem;margin:0;">Low-income communities and people in areas with limited food access bear the heaviest burden , environmentally and economically.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENTIFIC EVIDENCE -->
+<section id="science">
+  <div class="container">
+    <span class="section-eyebrow">Scientific Evidence</span>
+    <h2>The Numbers Don't Lie</h2>
+    <p>To keep this campaign credible, every statistic comes from peer-reviewed articles and official, scientifically backed sources , primarily the EPA. No made-up numbers, no exaggerating.</p>
+    <div class="evidence-grid fade-in">
+      <div class="evidence-card">
+        <div class="evidence-source">U.S. EPA</div>
+        <div class="evidence-stat">58%</div>
+        <p>The EPA states that food waste is responsible for about 58% of all landfill methane emissions in the U.S. That's more than half of one of our biggest climate problems , coming from food we just threw away.</p>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-source">U.S. EPA</div>
+        <div class="evidence-stat">80×</div>
+        <p>Methane is over 80 times more powerful than carbon dioxide in the short term. So when food rots in a landfill and releases methane, it's not a minor issue , it's a major climate accelerant.</p>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-source">EPA Estimates</div>
+        <div class="evidence-stat">1 in 3</div>
+        <p>About 1/3 of all food produced in the U.S. is never even eaten. All the water, energy, land, and labor used to grow and transport that food? Gone for nothing.</p>
+      </div>
+      <div class="evidence-card">
+        <div class="evidence-source">Environmental Science Consensus</div>
+        <div class="evidence-stat">↓ CO₂</div>
+        <p>Scientists and environmental organizations across the board say that reducing food waste could significantly lower pollution and help fight climate change. This is one of the most impactful things we can do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAKEHOLDERS -->
+<section id="stakeholders">
+  <div class="container">
+    <span class="section-eyebrow">Stakeholder Analysis</span>
+    <h2>Who's Involved , and Do They Actually Care?</h2>
+    <p>Any real campaign needs to understand who has skin in the game. For food waste, there's actually a lot of people who benefit from fixing this problem , which is a good sign.</p>
+    <table class="stakeholder-table fade-in">
+      <thead>
+        <tr>
+          <th>Stakeholder</th>
+          <th>Goals & Interests</th>
+          <th>Power Level</th>
+          <th>Stance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Everyday Consumers</strong><br><small style="color:#8a7e70;">Households, students, people at home</small></td>
+          <td>Want to reduce waste at home and avoid making climate change worse. Honestly, most people just don't realize how big this problem is yet.</td>
+          <td><span class="badge badge-low">Low–Medium</span></td>
+          <td><span class="badge badge-support">Supportive</span></td>
+        </tr>
+        <tr>
+          <td><strong>Food Stores</strong><br><small style="color:#8a7e70;">Grocery chains, supermarkets</small></td>
+          <td>Their main goal is profit , but reducing waste also means fewer losses on unsold inventory. The issue is cosmetic standards that get food thrown out before it even hits shelves.</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td><span class="badge badge-support">Supportive (if it saves money)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Food Pantries & Food Banks</strong><br><small style="color:#8a7e70;">Nonprofits, community organizations</small></td>
+          <td>Their whole mission is helping fight hunger for people in need. They directly benefit from food rescue and donation programs , this campaign is basically aligned with everything they already do.</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td><span class="badge badge-support">Strongly Supportive</span></td>
+        </tr>
+        <tr>
+          <td><strong>Policy Makers</strong><br><small style="color:#8a7e70;">Local, state, and federal officials</small></td>
+          <td>Want to improve daily life for constituents and reduce waste in public systems. Food waste reduction is a popular issue that doesn't fall cleanly on political lines.</td>
+          <td><span class="badge badge-high">High</span></td>
+          <td><span class="badge badge-support">Supportive</span></td>
+        </tr>
+        <tr>
+          <td><strong>Local Restaurants</strong><br><small style="color:#8a7e70;">Independent spots and chains</small></td>
+          <td>Food waste is a direct cost. Less waste means more profit. Most restaurants are open to changes that help their bottom line.</td>
+          <td><span class="badge badge-medium">Medium</span></td>
+          <td><span class="badge badge-support">Supportive</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="container">
+    <span class="section-eyebrow">Proposed Strategy</span>
+    <h2>What We're Actually Going to Do</h2>
+    <p>The primary goal is to reduce overall food waste in American systems , schools, stores, homes, and restaurants. The plan uses three strategies that work together: first get people aware, then get them informed, then get institutions on board.</p>
+    <div class="strategy-steps fade-in">
+      <div class="step-card">
+        <div class="step-icon">📲</div>
+        <h3>Social Media Campaign</h3>
+        <p>The social media campaign lets everyone know there IS an issue. Using Instagram, TikTok, and Twitter with the hashtag #StopFoodWaste, we push EPA stats and real data to as many people as possible. This is the most effective piece of the whole campaign because of how popular social media is today , mass information leads to mass reformation.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🎓</div>
+        <h3>Public Education Events</h3>
+        <p>The public education event gives people the details , WHAT the problem is, WHAT is causing it, and WHAT needs to be done. Social media gets people's attention; the education event gives them something to actually do with it and converts awareness into real behavior change.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🤝</div>
+        <h3>Collaboration with Organizations</h3>
+        <p>Partnering with food banks, environmental NGOs, and local government gives the campaign credibility and helps it gain traction in bigger circles of influence. These organizations already have the infrastructure and the reputation , we just need to work with them.</p>
+      </div>
+    </div>
+    <div style="margin-top:2rem;background:var(--cream);border:1px solid rgba(26,18,8,.08);border-radius:6px;padding:1.8rem;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.8rem;">Specific Changes We're Pushing For</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem;">
+        <li style="font-size:.88rem;color:#5a4e42;padding-left:1.2rem;position:relative;"><span style="position:absolute;left:0;color:var(--rust);">→</span> Change the guidelines on what is considered edible , food stores throw away tons of perfectly healthy food just because of how it looks</li>
+        <li style="font-size:.88rem;color:#5a4e42;padding-left:1.2rem;position:relative;"><span style="position:absolute;left:0;color:var(--rust);">→</span> Require that extra food that would otherwise get thrown out gets donated instead</li>
+        <li style="font-size:.88rem;color:#5a4e42;padding-left:1.2rem;position:relative;"><span style="position:absolute;left:0;color:var(--rust);">→</span> Track progress using greenhouse gas data, populations affected by hunger, and overall waste reduction numbers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNICATION STRATEGY -->
+<section id="communication">
+  <div class="container">
+    <span class="section-eyebrow">Communication Strategy</span>
+    <h2>How We're Saying It , and Who We're Saying It To</h2>
+    <div class="comm-grid fade-in">
+      <div>
+        <p style="color:rgba(245,240,232,.7);">The primary audience for this campaign is social media users. That's intentional , mass reformation needs to start with mass information. By getting food waste on everyone's feed, it becomes common knowledge and an issue that's actually on people's minds.</p>
+        <p style="color:rgba(245,240,232,.7);">The framing strategy is fear and urgency. That might sound harsh, but the reality is that fear and urgency combined with wide distribution will push this issue to the front of the line and get a solution found faster. The key is pairing that urgency with facts so it doesn't just scare people , it actually informs them too.</p>
+        <div class="slogan-box">
+          <div class="slogan-label">Campaign Slogan & Hashtag</div>
+          <div class="slogan-text">"Stop food waste <span class="hashtag">#BeforeItsTooLate</span>"</div>
+        </div>
+      </div>
+      <div>
+        <div style="color:rgba(245,240,232,.5);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;margin-bottom:.8rem;">Emotional Tones</div>
+        <div class="comm-tone-list">
+          <div class="tone-chip">
+            <div class="tone-dot" style="background:#c84b2f;"></div>
+            <span><strong>Urgent</strong> , people need to feel the pressure to actually act on this</span>
+          </div>
+          <div class="tone-chip">
+            <div class="tone-dot" style="background:#3a7ebf;"></div>
+            <span><strong>Informative</strong> , we want people well-informed, not just scared</span>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <div style="color:rgba(245,240,232,.5);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;margin-bottom:.8rem;">Target Audiences</div>
+          <ul class="audience-list">
+            <li>Social media users (widest reach, biggest impact)</li>
+            <li>College students and young adults</li>
+            <li>Grocery retailers and big food brands</li>
+            <li>Local restaurants</li>
+          </ul>
+        </div>
+        <div style="margin-top:1.5rem;background:rgba(245,240,232,.05);border:1px solid rgba(245,240,232,.08);border-radius:4px;padding:1rem 1.2rem;">
+          <div style="color:rgba(245,240,232,.5);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;margin-bottom:.5rem;">Focus: Science + Emotion</div>
+          <p style="color:rgba(245,240,232,.65);font-size:.85rem;margin:0;">Emotion is where the strength and drive come from , it's what makes change actually happen. But science gives us the foundation, the "why." Both are necessary.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEMS THINKING -->
+<section id="systems">
+  <div class="container">
+    <span class="section-eyebrow">Systems Thinking & Tradeoffs</span>
+    <h2>It's More Connected Than You'd Think</h2>
+    <p>Food waste doesn't exist in a bubble. It's tied to climate change, world hunger, water use, land use, and energy. Fixing it touches all of those , but it also comes with some real obstacles and things that could go wrong.</p>
+    <div class="systems-grid fade-in">
+      <div class="systems-card">
+        <h3>🌍 How It's All Connected</h3>
+        <ul>
+          <li>Food in landfills produces methane, which speeds up climate change</li>
+          <li>Reducing waste also means less water, energy, and land being used for nothing</li>
+          <li>Redirecting wasted food to pantries and banks directly fights world hunger</li>
+          <li>This is both a scientific problem (greenhouse gases) and a societal one (food access)</li>
+        </ul>
+      </div>
+      <div class="systems-card">
+        <h3>⚖️ Competing Priorities</h3>
+        <ul>
+          <li>Food stores need to make a profit , policy changes have to make business sense</li>
+          <li>Changing company guidelines takes time and pressure from multiple directions</li>
+          <li>Policy change is slow even when the issue is clear and supported</li>
+          <li>It's hard to change the status quo, even when everyone agrees it's broken</li>
+        </ul>
+      </div>
+      <div class="systems-card">
+        <h3>⚠️ What Could Go Wrong</h3>
+        <ul>
+          <li>People might donate actually bad food and get those in need sick , that's a real risk</li>
+          <li>With a huge campaign, some people will make their own conclusions and spread misinformation piggybacking off the movement</li>
+          <li>Viral campaigns can fade if there's no follow-through after the initial wave</li>
+        </ul>
+      </div>
+      <div class="systems-card">
+        <h3>📊 How We Measure Progress</h3>
+        <ul>
+          <li>Track greenhouse gas emissions data over time</li>
+          <li>Monitor populations affected by hunger</li>
+          <li>Measure overall waste reduction numbers</li>
+          <li>Survey awareness and behavior change before and after the campaign</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ETHICS -->
+<section id="ethics">
+  <div class="container">
+    <span class="section-eyebrow">Ethical Considerations</span>
+    <h2>Being Honest About What We're Doing</h2>
+    <p>Every campaign has ethical baggage worth thinking about. Here's ours , and how we're handling it.</p>
+    <div class="ethics-cards fade-in">
+      <div class="ethics-card">
+        <h3>🔬 Could We Spread Misinformation?</h3>
+        <p>Yeah, potentially. With the sheer number of people the campaign reaches, some will make their own conclusions and spread their own ideas piggybacking off the campaign's momentum. We can't fully control that. What we can do is keep our own content strictly sourced from peer-reviewed articles and official, scientifically backed stats.</p>
+      </div>
+      <div class="ethics-card">
+        <h3>😰 Is Emotional Messaging Manipulation?</h3>
+        <p>Honestly? That's kind of the point of emotional messaging , to affect how people feel so they act. But there's a line between motivating people with real facts and just scaring them with exaggeration. We stay on the right side of that by making sure every emotional claim is backed up by actual data.</p>
+      </div>
+      <div class="ethics-card">
+        <h3>✅ How We Stay Accurate</h3>
+        <p>Simple: we only use peer-reviewed articles and official scientifically backed stats. No cherry-picking, no made-up numbers. If we can't source it, we don't say it.</p>
+      </div>
+      <div class="ethics-card">
+        <h3>🍽️ Who Actually Benefits?</h3>
+        <p>The people most affected by food waste are low-income communities and those in areas with limited food access. Any policy change we push for has to actually help those people , redirecting food to them, not just composting it so a company looks good on paper.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEASIBILITY -->
+<section id="feasibility">
+  <div class="container">
+    <span class="section-eyebrow">Feasibility & Realism</span>
+    <h2>Is This Actually Doable?</h2>
+    <div class="feasibility-row fade-in">
+      <div>
+        <p>The most realistic and achievable part of this campaign is the social media piece. It's low-cost, it reaches the most people, and it's the kind of thing that can actually gain traction fast. No massive budget required , just a consistent message and compelling content.</p>
+        <p>The harder stuff , getting retailers to change their cosmetic standards, or pushing for policy changes , takes longer and faces more resistance. It's not impossible, but it requires sustained pressure over time, not just a viral moment. That's why starting small and local is the smartest move. Prove it works somewhere, then scale it.</p>
+        <div class="feasibility-measure" style="margin-top:1.5rem;">
+          <div style="font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem;">Realistic Feasibility</div>
+          <div class="measure-item">
+            <span class="measure-label">Social media reach</span>
+            <div class="measure-track"><div class="measure-fill" style="width:90%;"></div></div>
+          </div>
+          <div class="measure-item">
+            <span class="measure-label">Community events</span>
+            <div class="measure-track"><div class="measure-fill" style="width:80%;"></div></div>
+          </div>
+          <div class="measure-item">
+            <span class="measure-label">Org partnerships</span>
+            <div class="measure-track"><div class="measure-fill" style="width:70%;"></div></div>
+          </div>
+          <div class="measure-item">
+            <span class="measure-label">Retail policy change</span>
+            <div class="measure-track"><div class="measure-fill" style="width:40%;background:#c84b2f;"></div></div>
+          </div>
+          <div class="measure-item">
+            <span class="measure-label">Federal legislation</span>
+            <div class="measure-track"><div class="measure-fill" style="width:20%;background:#c84b2f;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="feasibility-obstacles">
+        <h3>The Real Obstacles</h3>
+        <ul>
+          <li>It takes time to convince people in charge to change guidelines , that's just the reality of how institutions work</li>
+          <li>Implementing mandatory donation programs for leftover food is logistically complicated and faces industry pushback</li>
+          <li>Getting people to actually change their day-to-day habits and not let this be a fad that fades away is probably the hardest part</li>
+          <li>Making sure donated food is safe and not going to get anyone sick requires real coordination</li>
+          <li>Climate deniers will likely ignore the methane angle entirely , which means the campaign has to work for people who don't believe in climate change too</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="container">
+    <span class="section-eyebrow">Final Reflection</span>
+    <h2>What This Taught Me</h2>
+    <div class="reflection-quote fade-in">
+      <p>"I learned that in environmental communication there are many factors one has to be aware of , who the message is going to, how it is presented, and the intention behind how others should interpret it and feel. It is most effective with easy-to-understand and relatable messages."</p>
+    </div>
+    <div class="reflection-blocks fade-in">
+      <div class="reflection-block">
+        <h3>Most Effective Part</h3>
+        <p>The social media campaign. It's popular, it's fast, and it reaches the most people. Getting food waste on everyone's feed is the first step to actually doing something about it at scale.</p>
+      </div>
+      <div class="reflection-block">
+        <h3>What Might Fail</h3>
+        <p>There are a lot of people who deny climate change, so the whole methane argument might just get ignored by a chunk of the audience. The campaign has to work even for people who don't buy into that , framing it around hunger and economics matters just as much.</p>
+      </div>
+      <div class="reflection-block">
+        <h3>Compromises We Had to Make</h3>
+        <p>The most difficult part of designing realistic environmental change is getting people to actually change their habits and not just let this be a fad. Activists have to be willing to start small and local rather than swinging for federal policy right away.</p>
+      </div>
+      <div class="reflection-block">
+        <h3>On Environmental Communication</h3>
+        <p>Designing this campaign made it clear how intentional you have to be. It's not just about having good information , it's about who you're sending it to, how you're packaging it, and what you're actually trying to make people feel and do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="container">
+    <span class="section-eyebrow">References</span>
+    <h2>Sources</h2>
+    <ul class="ref-list">
+      <li>1] U.S. Environmental Protection Agency (EPA). <em>Food: Material-Specific Data.</em> EPA.gov. Accessed 2025.</li>
+      <li>2] U.S. Environmental Protection Agency (EPA). <em>Overview of Greenhouse Gases: Methane Emissions.</em> EPA.gov.</li>
+      <li>3] USDA Economic Research Service. <em>Food Loss and Waste.</em> USDA.gov.</li>
+      <li>4] ReFED. <em>Insights Engine: U.S. Food Waste Data.</em> ReFED.org.</li>
+      <li>5] Project Drawdown. <em>Reduce Food Waste.</em> Drawdown.org.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Environmental Action Campaign · Stop Food Waste Before It's Too Late · #StopFoodWaste</p>
+  <p style="margin-top:.4rem;">Environmental Activism in a Modern World , Capstone Project</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
